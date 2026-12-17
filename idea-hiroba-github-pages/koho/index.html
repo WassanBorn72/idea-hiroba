@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>ぴあのわ｜アイデアひろば（広報企画）</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --text: #1f2937;
+      --text-muted: #5f6b7a;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --saved: #d97706;
+      --saved-soft: #fef3c7;
+      --tutorial-bg: #fffbeb;
+      --tutorial-border: #f59e0b;
+      --tutorial-text: #92400e;
+      --danger-bg: #fef2f2;
+      --danger-border: #fca5a5;
+      --danger-text: #991b1b;
+      --radius: 16px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #0f172a;
+    }
+
+    /* Tutorial Banner */
+    .tutorial-banner {
+      display: none;
+      background: var(--tutorial-bg);
+      border: 1.5px solid var(--tutorial-border);
+      color: var(--tutorial-text);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .tutorial-banner.visible {
+      display: block;
+    }
+
+    .tutorial-banner-title {
+      font-weight: 700;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Top Action Area */
+    .top-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s ease, transform 0.08s ease, opacity 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      width: 100%;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.22);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-tutorial-submit {
+      background: #f59e0b;
+      color: #ffffff;
+      width: 100%;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.25);
+    }
+
+    .btn-tutorial-submit:hover:not(:disabled) {
+      background: #d97706;
+    }
+
+    .utility-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+      flex: 1;
+      font-size: 0.88rem;
+      min-height: 42px;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #f1f5f9;
+    }
+
+    /* Status / Retry / Cycle Notice */
+    .notice-bar {
+      display: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 0.86rem;
+      text-align: center;
+    }
+
+    .notice-bar.visible {
+      display: block;
+    }
+
+    .notice-info {
+      background: var(--primary-soft);
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+    }
+
+    .notice-warn {
+      background: #fff7ed;
+      color: #9a3412;
+      border: 1px solid #fed7aa;
+    }
+
+    .notice-error {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+      text-align: left;
+    }
+
+    /* Progress Meta */
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0 4px 8px;
+    }
+
+    /* Main Idea Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #edf2f7;
+    }
+
+    .team-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    /* Calm color-coded tag badges (広報企画 v3仕様踏襲・表記のみ) */
+    .tag-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .tag-soudankai {
+      background: #e8f1fb;
+      color: #1d5fa7;
+      border-color: #c9dff6;
+    }
+
+    .tag-eiga {
+      background: #f2ecfb;
+      color: #60389c;
+      border-color: #ddd0f4;
+    }
+
+    .tag-fuyu {
+      background: #e6f4f1;
+      color: #176b5e;
+      border-color: #c2e4dd;
+    }
+
+    .tag-other {
+      background: #f1f5f9;
+      color: #475569;
+      border-color: #cbd5e1;
+    }
+
+    /* 4 Structured Fields */
+    .fields-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .field-block {
+      background: var(--surface-subtle);
+      border: 1px solid #edf2f7;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .field-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #334155;
+      background: #e2e8f0;
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .field-value {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.6;
+    }
+
+    .field-empty {
+      color: #94a3b8;
+      font-style: italic;
+    }
+
+    /* Empty / Loading State inside Card */
+    .state-box {
+      margin: auto 0;
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--text-muted);
+    }
+
+    .state-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 6px;
+    }
+
+    .state-desc {
+      margin: 0;
+      font-size: 0.88rem;
+    }
+
+    /* Card Controls */
+    .nav-controls {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1.35fr;
+      gap: 8px;
+    }
+
+    .btn-nav {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+      min-height: 48px;
+      padding: 10px 8px;
+      font-size: 0.9rem;
+    }
+
+    .btn-nav:hover:not(:disabled) {
+      background: #f1f5f9;
+    }
+
+    .btn-next {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+      min-height: 48px;
+      padding: 10px 10px;
+      font-size: 0.92rem;
+    }
+
+    .btn-next:hover:not(:disabled) {
+      background: #1e293b;
+    }
+
+    .btn-save {
+      background: var(--surface);
+      color: #b45309;
+      border-color: #fcd34d;
+      min-height: 48px;
+      padding: 10px 8px;
+      font-size: 0.9rem;
+    }
+
+    .btn-save.is-saved {
+      background: var(--saved-soft);
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+
+    /* Fallback Backup Button */
+    .backup-area {
+      display: none;
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .backup-area.visible {
+      display: block;
+    }
+
+    .btn-backup {
+      background: #ffffff;
+      color: #991b1b;
+      border: 1.5px solid #f87171;
+      width: 100%;
+    }
+
+    /* Tutorial Tip Footer */
+    .tutorial-hint {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .tutorial-hint.visible {
+      display: block;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      z-index: 100;
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: var(--surface);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 84vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.22);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: #f1f5f9;
+      border: none;
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .saved-item-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: #ffffff;
+    }
+
+    .saved-item-actions {
+      margin-top: 10px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-unsave {
+      min-height: 34px;
+      padding: 4px 12px;
+      font-size: 0.82rem;
+      background: #fff1f2;
+      color: #be123c;
+      border: 1px solid #fecdd3;
+      border-radius: 8px;
+    }
+
+    .tutorial-dialog-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.92rem;
+      color: #78350f;
+      line-height: 1.7;
+    }
+
+    .tutorial-dialog-highlight {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #92400e;
+      margin: 0 0 8px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 id="appTitle" class="app-title">ぴあのわ｜アイデアひろば（広報企画）</h1>
+    </header>
+
+    <!-- チュートリアルモード案内バナー -->
+    <div id="tutorialBanner" class="tutorial-banner" role="status">
+      <div class="tutorial-banner-title">🎓 チュートリアルモード（練習中）</div>
+      <div>操作練習用の見本アイデアを表示しています。ボタンを押して使い方を試してみましょう。</div>
+    </div>
+
+    <!-- 上部アクション -->
+    <div class="top-actions">
+      <!-- 本番モード用：Googleフォームへ -->
+      <a id="submitLink" class="btn btn-primary hidden" target="_blank" rel="noopener noreferrer">
+        ＋ アイデアを投稿する
+      </a>
+      <!-- チュートリアルモード用：ガイドポップアップを開く -->
+      <button id="tutorialSubmitBtn" type="button" class="btn btn-tutorial-submit hidden">
+        ＋ アイデアを投稿する（使い方を見る）
+      </button>
+
+      <div class="utility-row">
+        <button id="openSavedBtn" type="button" class="btn btn-secondary">
+          ★ 保存一覧 (<span id="savedCount">0</span>)
+        </button>
+        <button id="refreshBtn" type="button" class="btn btn-secondary">
+          ↻ 更新
+        </button>
+      </div>
+    </div>
+
+    <!-- リトライ・サイクル完了・エラー通知 -->
+    <div id="noticeBar" class="notice-bar" role="status"></div>
+
+    <!-- カウンター -->
+    <div id="metaRow" class="meta-row hidden">
+      <span id="totalCountText"></span>
+      <span id="remainingText"></span>
+    </div>
+
+    <!-- メインカード -->
+    <main id="cardArea" class="card" aria-live="polite">
+      <div class="state-box">
+        <p class="state-title">読み込み中...</p>
+        <p class="state-desc">アイデアを取得しています。</p>
+      </div>
+    </main>
+
+    <!-- 操作ボタン -->
+    <div class="nav-controls">
+      <button id="prevBtn" type="button" class="btn btn-nav" disabled>← 戻る</button>
+      <button id="saveBtn" type="button" class="btn btn-save" disabled>☆ 保存する</button>
+      <button id="nextBtn" type="button" class="btn btn-next" disabled>次のアイデア →</button>
+    </div>
+
+    <!-- 障害時のみの予備一覧リンク -->
+    <div id="backupArea" class="backup-area">
+      <a id="backupLink" class="btn btn-backup" target="_blank" rel="noopener noreferrer">
+        予備のアイデア一覧を開く
+      </a>
+    </div>
+
+    <!-- チュートリアルモード用ヒント -->
+    <div id="tutorialHint" class="tutorial-hint">
+      ヒント：「次のアイデア」「戻る」「保存する」「保存一覧」も本番とまったく同じ操作で試せます。本番開始時は管理者の切替後に「更新」を押してください。
+    </div>
+  </div>
+
+  <!-- 保存一覧モーダル -->
+  <div id="savedModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="savedModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="savedModalTitle" class="modal-title">★ 保存したアイデア</h2>
+        <button id="closeSavedModalBtn" type="button" class="modal-close" aria-label="閉じる">×</button>
+      </div>
+      <div id="savedModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- チュートリアル投稿ガイドモーダル -->
+  <div id="tutorialModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tutorialModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="tutorialModalTitle" class="modal-title">📝 投稿ボタンの使い方</h2>
+        <button id="closeTutorialModalBtn" type="button" class="modal-close" aria-label="閉じる">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="tutorial-dialog-box">
+          <p class="tutorial-dialog-highlight">ここを押すとフォームに投稿ができます！</p>
+          <p id="tutorialFormDesc" style="margin: 0 0 8px;"></p>
+          <p style="margin: 0; font-size: 0.85rem; color: #92400e;">
+            ※現在はチュートリアルモードのため、実際のフォーム送信は行われません。本番モードに切り替わると、このボタンからGoogleフォームが開きます。
+          </p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="confirmTutorialModalBtn" type="button" class="btn btn-primary">わかった（閉じる）</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // ▼▼▼ ここだけ設定してください（広報企画用） ▼▼▼
+      // GAS で「ウェブアプリ」としてデプロイした URL（.../exec）を貼り付けてください
+      const GAS_API_URL = "https://script.google.com/macros/s/AKfycbwgLrTxmARNaKZrNqKH5enTasWlxuq_H-lemK9WuvTa42s1B-dwnOopExQYb4eaGaLA2g/exec";
+      // （任意）【本番･予備】の「ウェブに公開」URL（初回からGASへ接続できない場合の予備ボタン用）
+      const BACKUP_PUBLISHED_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQRodyXGyy4fL_KMGPlpLIT8HfIovyrdCpLs0L_RBcFPw2XMLYH_bd-g4diIRuy0BldSO27ZEk5ddWh/pubhtml?gid=538657220&single=true";
+      // ▲▲▲ 設定ここまで ▲▲▲
+
+      const APP_KEY = "koho";
+      const MAX_RETRIES = 4;
+      const REQUEST_TIMEOUT_MS = 15000;
+
+      const state = {
+        mode: null, // 'tutorial' | 'production'
+        enableTags: true,
+        fieldLabels: ['いつ', 'だれに', 'どのように', 'なぜ'],
+        formUrl: '',
+        backupUrl: BACKUP_PUBLISHED_URL,
+        ideasMap: new Map(), // id -> idea
+        deck: [], // unseen idea ids (next item is deck[0])
+        history: [], // viewed idea ids (current is history[historyIndex])
+        historyIndex: -1,
+        savedIds: new Set(),
+        isLoading: false,
+        hasLoadedOnce: false,
+      };
+
+      // DOM References
+      const els = {
+        appTitle: document.getElementById('appTitle'),
+        tutorialBanner: document.getElementById('tutorialBanner'),
+        tutorialHint: document.getElementById('tutorialHint'),
+        submitLink: document.getElementById('submitLink'),
+        tutorialSubmitBtn: document.getElementById('tutorialSubmitBtn'),
+        openSavedBtn: document.getElementById('openSavedBtn'),
+        savedCount: document.getElementById('savedCount'),
+        refreshBtn: document.getElementById('refreshBtn'),
+        noticeBar: document.getElementById('noticeBar'),
+        metaRow: document.getElementById('metaRow'),
+        totalCountText: document.getElementById('totalCountText'),
+        remainingText: document.getElementById('remainingText'),
+        cardArea: document.getElementById('cardArea'),
+        prevBtn: document.getElementById('prevBtn'),
+        saveBtn: document.getElementById('saveBtn'),
+        nextBtn: document.getElementById('nextBtn'),
+        backupArea: document.getElementById('backupArea'),
+        backupLink: document.getElementById('backupLink'),
+        savedModal: document.getElementById('savedModal'),
+        savedModalBody: document.getElementById('savedModalBody'),
+        closeSavedModalBtn: document.getElementById('closeSavedModalBtn'),
+        tutorialModal: document.getElementById('tutorialModal'),
+        tutorialFormDesc: document.getElementById('tutorialFormDesc'),
+        closeTutorialModalBtn: document.getElementById('closeTutorialModalBtn'),
+        confirmTutorialModalBtn: document.getElementById('confirmTutorialModalBtn'),
+      };
+
+      // --- Storage (モード別分離＋シークレットモード耐性) ---
+      function getStorageKey(mode) {
+        return 'pianowa-' + APP_KEY + '-saved-v4-' + (mode || 'production');
+      }
+
+      function loadSavedIds(mode) {
+        const result = new Set();
+        try {
+          const raw = window.localStorage.getItem(getStorageKey(mode));
+          if (raw) {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr)) {
+              arr.forEach(function (id) {
+                if (typeof id === 'string') result.add(id);
+              });
+            }
+          }
+        } catch (e) {
+          // プライベートブラウズ等で localStorage が使えない場合はメモリのみで動作
+        }
+        return result;
+      }
+
+      function persistSavedIds() {
+        try {
+          window.localStorage.setItem(
+            getStorageKey(state.mode),
+            JSON.stringify(Array.from(state.savedIds))
+          );
+        } catch (e) {
+          // メモリ動作へフォールバック
+        }
+      }
+
+      // --- Helpers ---
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function getTagClass(tag) {
+        if (tag === '相談会') return 'tag-soudankai';
+        if (tag === '映画鑑賞会') return 'tag-eiga';
+        if (tag === '冬のイベント') return 'tag-fuyu';
+        return 'tag-other';
+      }
+
+      function showNotice(text, type) {
+        if (!text) {
+          els.noticeBar.className = 'notice-bar';
+          els.noticeBar.textContent = '';
+          return;
+        }
+        els.noticeBar.className = 'notice-bar visible notice-' + (type || 'info');
+        els.noticeBar.textContent = text;
+      }
+
+      function hideBackupButton() {
+        els.backupArea.classList.remove('visible');
+      }
+
+      function showBackupButtonIfAvailable(url) {
+        const targetUrl = url || state.backupUrl || BACKUP_PUBLISHED_URL;
+        if (targetUrl) {
+          els.backupLink.href = targetUrl;
+          els.backupArea.classList.add('visible');
+        } else {
+          hideBackupButton();
+        }
+      }
+
+      function getCurrentIdeaId() {
+        if (state.historyIndex < 0 || state.historyIndex >= state.history.length) {
+          return null;
+        }
+        return state.history[state.historyIndex];
+      }
+
+      // --- Rendering (すべて textContent のみ使用してXSS対策) ---
+      function buildIdeaContentElement(idea) {
+        const frag = document.createDocumentFragment();
+
+        const header = document.createElement('div');
+        header.className = 'card-header';
+
+        const teamBadge = document.createElement('span');
+        teamBadge.className = 'team-badge';
+        teamBadge.textContent = idea.team || '班名未記入';
+        header.appendChild(teamBadge);
+
+        if (state.enableTags && idea.tag) {
+          const tagBadge = document.createElement('span');
+          tagBadge.className = 'tag-badge ' + getTagClass(idea.tag);
+          tagBadge.textContent = idea.tag;
+          header.appendChild(tagBadge);
+        }
+
+        frag.appendChild(header);
+
+        const list = document.createElement('div');
+        list.className = 'fields-list';
+
+        state.fieldLabels.forEach(function (label, idx) {
+          const block = document.createElement('div');
+          block.className = 'field-block';
+
+          const labelEl = document.createElement('div');
+          labelEl.className = 'field-label';
+          labelEl.textContent = label;
+          block.appendChild(labelEl);
+
+          const valEl = document.createElement('p');
+          const rawVal = (idea.fields && idea.fields[idx]) || '';
+          if (rawVal) {
+            valEl.className = 'field-value';
+            valEl.textContent = rawVal;
+          } else {
+            valEl.className = 'field-value field-empty';
+            valEl.textContent = '（未記入）';
+          }
+          block.appendChild(valEl);
+
+          list.appendChild(block);
+        });
+
+        frag.appendChild(list);
+        return frag;
+      }
+
+      function renderStateBox(title, desc) {
+        els.cardArea.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'state-box';
+
+        const t = document.createElement('p');
+        t.className = 'state-title';
+        t.textContent = title;
+        box.appendChild(t);
+
+        if (desc) {
+          const d = document.createElement('p');
+          d.className = 'state-desc';
+          d.textContent = desc;
+          box.appendChild(d);
+        }
+        els.cardArea.appendChild(box);
+      }
+
+      function renderHeaderAndModeUI() {
+        const isTutorial = state.mode === 'tutorial';
+        els.tutorialBanner.classList.toggle('visible', isTutorial);
+        els.tutorialHint.classList.toggle('visible', isTutorial);
+
+        if (isTutorial) {
+          els.submitLink.classList.add('hidden');
+          els.tutorialSubmitBtn.classList.remove('hidden');
+        } else {
+          els.tutorialSubmitBtn.classList.add('hidden');
+          if (state.formUrl) {
+            els.submitLink.href = state.formUrl;
+            els.submitLink.classList.remove('hidden');
+          } else {
+            els.submitLink.classList.add('hidden');
+          }
+        }
+      }
+
+      function renderCurrentCard() {
+        const total = state.ideasMap.size;
+        const currentId = getCurrentIdeaId();
+        const idea = currentId ? state.ideasMap.get(currentId) : null;
+
+        els.savedCount.textContent = String(state.savedIds.size);
+
+        if (total === 0 || !idea) {
+          els.metaRow.classList.add('hidden');
+          renderStateBox(
+            'まだアイデアがありません',
+            state.mode === 'tutorial'
+              ? '見本データが見つかりませんでした。'
+              : '「＋ アイデアを投稿する」から最初の班のアイデアを投稿してみましょう！'
+          );
+          els.prevBtn.disabled = true;
+          els.saveBtn.disabled = true;
+          els.nextBtn.disabled = true;
+          els.saveBtn.classList.remove('is-saved');
+          els.saveBtn.textContent = '☆ 保存する';
+          return;
+        }
+
+        els.metaRow.classList.remove('hidden');
+        els.totalCountText.textContent =
+          (state.mode === 'tutorial' ? '見本 ' : '公開中 ') + total + ' 件';
+        els.remainingText.textContent =
+          total <= 1 ? '全1件を表示中' : '未閲覧 あと ' + state.deck.length + ' 件';
+
+        els.cardArea.textContent = '';
+        els.cardArea.appendChild(buildIdeaContentElement(idea));
+
+        els.prevBtn.disabled = state.historyIndex <= 0;
+        els.nextBtn.disabled = total <= 1;
+        els.saveBtn.disabled = false;
+
+        const isSaved = state.savedIds.has(idea.id);
+        els.saveBtn.classList.toggle('is-saved', isSaved);
+        els.saveBtn.textContent = isSaved ? '★ 保存済み' : '☆ 保存する';
+      }
+
+      function renderSavedModal() {
+        els.savedModalBody.textContent = '';
+        const validIds = Array.from(state.savedIds).filter(function (id) {
+          return state.ideasMap.has(id);
+        });
+
+        if (validIds.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'state-box';
+          const p = document.createElement('p');
+          p.className = 'state-desc';
+          p.textContent = '保存したアイデアはまだありません。気になる班のアイデアで「☆ 保存する」を押すとここにまとまります。';
+          empty.appendChild(p);
+          els.savedModalBody.appendChild(empty);
+          return;
+        }
+
+        validIds.forEach(function (id) {
+          const idea = state.ideasMap.get(id);
+          if (!idea) return;
+
+          const wrapper = document.createElement('div');
+          wrapper.className = 'saved-item-card';
+          wrapper.appendChild(buildIdeaContentElement(idea));
+
+          const actions = document.createElement('div');
+          actions.className = 'saved-item-actions';
+
+          const unsaveBtn = document.createElement('button');
+          unsaveBtn.type = 'button';
+          unsaveBtn.className = 'btn btn-unsave';
+          unsaveBtn.textContent = '保存を解除';
+          unsaveBtn.addEventListener('click', function () {
+            state.savedIds.delete(id);
+            persistSavedIds();
+            renderSavedModal();
+            renderCurrentCard();
+          });
+
+          actions.appendChild(unsaveBtn);
+          wrapper.appendChild(actions);
+          els.savedModalBody.appendChild(wrapper);
+        });
+      }
+
+      // --- Deck & Navigation ---
+      function refillDeckAvoiding(currentId) {
+        const allIds = Array.from(state.ideasMap.keys());
+        if (allIds.length <= 1) {
+          state.deck = [];
+          return;
+        }
+        const shuffled = shuffleArray(allIds);
+        if (currentId && shuffled[0] === currentId) {
+          const swapIdx = Math.floor(Math.random() * (shuffled.length - 1)) + 1;
+          const tmp = shuffled[0];
+          shuffled[0] = shuffled[swapIdx];
+          shuffled[swapIdx] = tmp;
+        }
+        state.deck = shuffled;
+      }
+
+      function nextIdea() {
+        if (state.ideasMap.size <= 1) return;
+        showNotice('');
+
+        // 履歴の途中にいる場合はまず進む
+        if (state.historyIndex < state.history.length - 1) {
+          state.historyIndex += 1;
+          renderCurrentCard();
+          return;
+        }
+
+        const currentId = getCurrentIdeaId();
+        let cycled = false;
+
+        if (state.deck.length === 0) {
+          refillDeckAvoiding(currentId);
+          cycled = true;
+        }
+
+        // 念のため直前と同一カードを回避
+        if (state.deck.length > 1 && state.deck[0] === currentId) {
+          const first = state.deck.shift();
+          state.deck.push(first);
+        }
+
+        const nextId = state.deck.shift();
+        if (nextId) {
+          state.history.push(nextId);
+          if (state.history.length > 200) {
+            state.history.shift();
+          }
+          state.historyIndex = state.history.length - 1;
+          if (cycled) {
+            showNotice('すべてのアイデアをひと通り見終わりました！新しくシャッフルしています。', 'info');
+          }
+          renderCurrentCard();
+        }
+      }
+
+      function prevIdea() {
+        if (state.historyIndex <= 0) return;
+        showNotice('');
+        state.historyIndex -= 1;
+        renderCurrentCard();
+      }
+
+      function toggleSaveCurrent() {
+        const currentId = getCurrentIdeaId();
+        if (!currentId) return;
+        if (state.savedIds.has(currentId)) {
+          state.savedIds.delete(currentId);
+        } else {
+          state.savedIds.add(currentId);
+        }
+        persistSavedIds();
+        renderCurrentCard();
+      }
+
+      // --- Data Sync & Mode Transition ---
+      function applyServerPayload(data) {
+        const prevMode = state.mode;
+        const modeChanged = prevMode !== null && prevMode !== data.mode;
+
+        state.mode = data.mode;
+        state.enableTags = Boolean(data.enableTags);
+        if (Array.isArray(data.fieldLabels) && data.fieldLabels.length === 4) {
+          state.fieldLabels = data.fieldLabels;
+        }
+        state.formUrl = data.formUrl || '';
+        state.backupUrl = data.backupUrl || BACKUP_PUBLISHED_URL;
+
+        if (data.title) {
+          els.appTitle.textContent = data.title;
+          document.title = data.title;
+        }
+
+        const nextMap = new Map();
+        (data.ideas || []).forEach(function (idea) {
+          nextMap.set(idea.id, idea);
+        });
+
+        // 初回ロード or モード切替時はデッキ・履歴・保存ストレージをクリーンに初期化
+        if (!state.hasLoadedOnce || modeChanged) {
+          state.ideasMap = nextMap;
+          state.savedIds = loadSavedIds(state.mode);
+          // 存在しないIDを掃除
+          Array.from(state.savedIds).forEach(function (id) {
+            if (!state.ideasMap.has(id)) state.savedIds.delete(id);
+          });
+          persistSavedIds();
+
+          const shuffled = shuffleArray(Array.from(state.ideasMap.keys()));
+          if (shuffled.length > 0) {
+            const first = shuffled.shift();
+            state.history = [first];
+            state.historyIndex = 0;
+            state.deck = shuffled;
+          } else {
+            state.history = [];
+            state.historyIndex = -1;
+            state.deck = [];
+          }
+
+          if (modeChanged) {
+            showNotice(
+              state.mode === 'production'
+                ? '本番モードに切り替わりました！'
+                : 'チュートリアルモードに切り替わりました。',
+              'info'
+            );
+          } else {
+            showNotice('');
+          }
+        } else {
+          // 同一モードでの「更新」：現在のカード・履歴・保存を維持しつつ差分反映
+          const prevIds = new Set(state.ideasMap.keys());
+          const newIds = [];
+          nextMap.forEach(function (_, id) {
+            if (!prevIds.has(id)) newIds.push(id);
+          });
+
+          state.ideasMap = nextMap;
+
+          // 非表示になったIDを履歴・デッキ・保存から除外
+          const currentIdBefore = getCurrentIdeaId();
+          state.history = state.history.filter(function (id) {
+            return state.ideasMap.has(id);
+          });
+          state.deck = state.deck.filter(function (id) {
+            return state.ideasMap.has(id);
+          });
+          Array.from(state.savedIds).forEach(function (id) {
+            if (!state.ideasMap.has(id)) state.savedIds.delete(id);
+          });
+          persistSavedIds();
+
+          // 新着アイデアを未閲覧デッキの先頭に追加
+          if (newIds.length > 0) {
+            state.deck = shuffleArray(newIds).concat(state.deck);
+          }
+
+          if (state.ideasMap.size === 0) {
+            state.history = [];
+            state.historyIndex = -1;
+            state.deck = [];
+          } else if (currentIdBefore && state.ideasMap.has(currentIdBefore)) {
+            state.historyIndex = state.history.lastIndexOf(currentIdBefore);
+          } else if (state.history.length > 0) {
+            state.historyIndex = Math.min(state.historyIndex, state.history.length - 1);
+            if (state.historyIndex < 0) state.historyIndex = 0;
+          } else {
+            const shuffled = shuffleArray(Array.from(state.ideasMap.keys()));
+            const first = shuffled.shift();
+            state.history = [first];
+            state.historyIndex = 0;
+            state.deck = shuffled;
+          }
+
+          if (newIds.length > 0) {
+            showNotice('新しいアイデアが ' + newIds.length + ' 件追加されました！', 'info');
+          } else {
+            showNotice('最新の状態に更新しました。', 'info');
+          }
+        }
+
+        state.hasLoadedOnce = true;
+        hideBackupButton();
+        renderHeaderAndModeUI();
+        renderCurrentCard();
+
+        if (els.savedModal.classList.contains('open')) {
+          renderSavedModal();
+        }
+      }
+
+      // --- Server Call via fetch (credentials: omit でマルチログイン/大学アカウント制限を回避) ---
+      function buildApiUrl(baseUrl) {
+        const trimmed = String(baseUrl || "").trim();
+        if (
+          !trimmed ||
+          trimmed.indexOf("https://") !== 0 ||
+          trimmed.indexOf("ここに") !== -1
+        ) {
+          return "";
+        }
+        const hasQuery = trimmed.indexOf("?") !== -1;
+        const hasFormat = /[?&]format=/.test(trimmed);
+        let url = trimmed;
+        if (!hasFormat) {
+          url += (hasQuery ? "&" : "?") + "format=json";
+        }
+        url += "&_t=" + Date.now();
+        return url;
+      }
+
+      function loadData() {
+        if (state.isLoading) return;
+
+        if (!buildApiUrl(GAS_API_URL)) {
+          const cfgMsg =
+            "API URL（GAS_API_URL）が未設定です。index.html 上部の GAS_API_URL に GAS のウェブアプリURLを設定してください。";
+          showNotice(cfgMsg, "error");
+          renderStateBox("設定を確認してください", cfgMsg);
+          showBackupButtonIfAvailable();
+          return;
+        }
+
+        state.isLoading = true;
+        els.refreshBtn.disabled = true;
+        els.refreshBtn.textContent = "更新中...";
+
+        let attempt = 0;
+
+        function finishLoading() {
+          state.isLoading = false;
+          els.refreshBtn.disabled = false;
+          els.refreshBtn.textContent = "↻ 更新";
+        }
+
+        function handleFailure() {
+          attempt += 1;
+          if (attempt <= MAX_RETRIES) {
+            showNotice(
+              "通信を再試行しています（" + attempt + "/" + MAX_RETRIES + "）...",
+              "warn"
+            );
+            setTimeout(runAttempt, 1200 * attempt);
+            return;
+          }
+
+          finishLoading();
+
+          const failMsg = state.hasLoadedOnce
+            ? "最新のデータ取得に失敗しました（通信が混み合っています）。読み込み済みのアイデアはそのまま閲覧できます。少し待ってから「更新」をお試しください。"
+            : "通信が混み合っておりアイデアを読み込めませんでした。少し待ってから「更新」を押すか、下の予備一覧をご利用ください。";
+          showNotice(failMsg, "error");
+          if (!state.hasLoadedOnce) {
+            renderStateBox(
+              "読み込みに失敗しました",
+              "少し時間をおいて「更新」をお試しください。"
+            );
+          }
+          showBackupButtonIfAvailable();
+        }
+
+        function runAttempt() {
+          const url = buildApiUrl(GAS_API_URL);
+          const hasAbort = typeof AbortController !== "undefined";
+          const controller = hasAbort ? new AbortController() : null;
+          const timerId = hasAbort
+            ? setTimeout(function () {
+                controller.abort();
+              }, REQUEST_TIMEOUT_MS)
+            : null;
+
+          const options = {
+            method: "GET",
+            mode: "cors",
+            credentials: "omit",
+            redirect: "follow",
+          };
+          if (controller) {
+            options.signal = controller.signal;
+          }
+
+          fetch(url, options)
+            .then(function (response) {
+              if (!response.ok) {
+                throw new Error("HTTP " + response.status);
+              }
+              return response.json();
+            })
+            .then(function (res) {
+              if (timerId) clearTimeout(timerId);
+
+              if (!res || typeof res !== "object") {
+                throw new Error("Invalid JSON response");
+              }
+
+              if (!res.ok) {
+                if (res.isConfigError) {
+                  finishLoading();
+                  const msg =
+                    res.errorMessage ||
+                    "アプリの設定エラーが発生しました。管理者に連絡してください。";
+                  showNotice(msg, "error");
+                  if (!state.hasLoadedOnce) {
+                    renderStateBox("設定を確認してください", msg);
+                  }
+                  showBackupButtonIfAvailable(res.backupUrl);
+                  return;
+                }
+                // 一時的なサーバーエラーはリトライ対象
+                handleFailure();
+                return;
+              }
+
+              finishLoading();
+              applyServerPayload(res);
+            })
+            .catch(function () {
+              if (timerId) clearTimeout(timerId);
+              handleFailure();
+            });
+        }
+
+        runAttempt();
+      }
+
+      // --- Modal Controls ---
+      function openSavedModal() {
+        renderSavedModal();
+        els.savedModal.classList.add('open');
+      }
+
+      function closeSavedModal() {
+        els.savedModal.classList.remove('open');
+      }
+
+      function openTutorialModal() {
+        const labelsText = state.fieldLabels.join('・');
+        els.tutorialFormDesc.textContent = state.enableTags
+          ? '本番では、フォーム上で「班名（番号）」「タグ」と4項目（' +
+            labelsText +
+            '）を1つずつ記入して送信できます。送信した内容は班ごとにまとめてこの画面に表示されます。'
+          : '本番では、フォーム上で「班名（番号）」と4項目（' +
+            labelsText +
+            '）を1つずつ記入して送信できます。送信した内容は班ごとにまとめてこの画面に表示されます。';
+        els.tutorialModal.classList.add('open');
+      }
+
+      function closeTutorialModal() {
+        els.tutorialModal.classList.remove('open');
+      }
+
+      // --- Event Listeners ---
+      els.nextBtn.addEventListener('click', nextIdea);
+      els.prevBtn.addEventListener('click', prevIdea);
+      els.saveBtn.addEventListener('click', toggleSaveCurrent);
+      els.refreshBtn.addEventListener("click", loadData);
+      els.openSavedBtn.addEventListener('click', openSavedModal);
+      els.closeSavedModalBtn.addEventListener('click', closeSavedModal);
+      els.savedModal.addEventListener('click', function (e) {
+        if (e.target === els.savedModal) closeSavedModal();
+      });
+
+      els.tutorialSubmitBtn.addEventListener('click', openTutorialModal);
+      els.closeTutorialModalBtn.addEventListener('click', closeTutorialModal);
+      els.confirmTutorialModalBtn.addEventListener('click', closeTutorialModal);
+      els.tutorialModal.addEventListener('click', function (e) {
+        if (e.target === els.tutorialModal) closeTutorialModal();
+      });
+
+      // Initial Load
+      loadData();
+    })();
+  </script>
+</body>
+</html>
