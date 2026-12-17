@@ -251,6 +251,9 @@
       font-size: 0.82rem;
       font-weight: 600;
       border: 1px solid transparent;
+      max-width: 100%;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
     }
 
     .tag-soudankai {
@@ -737,9 +740,10 @@
       }
 
       function getTagClass(tag) {
+        if (typeof tag !== 'string' || !tag) return 'tag-other';
         if (tag === '相談会') return 'tag-soudankai';
         if (tag === '映画鑑賞会') return 'tag-eiga';
-        if (tag === '冬のイベント') return 'tag-fuyu';
+        if (tag.startsWith('冬のイベント') || tag.startsWith('冬イベント')) return 'tag-fuyu';
         return 'tag-other';
       }
 
